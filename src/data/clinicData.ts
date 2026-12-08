@@ -22,8 +22,8 @@ export const CLINIC_INFO = {
   phoneDisplay: '+91 94228 67266',
   phoneHref: 'tel:+919422867266',
   address: 'Saraswat Chowk, Avadhutwadi, Yavatmal - 445 001',
-  pathologyLogo: '/assets/aistudio/logo_pathology_lab_a792b8af.jpg',
-  skinLogo: '/assets/aistudio/logo_skin_clinic_84e4295e.jpg',
+  pathologyLogo: `${import.meta.env.BASE_URL}assets/aistudio/logo_pathology_lab_a792b8af.jpg`,
+  skinLogo: `${import.meta.env.BASE_URL}assets/aistudio/logo_skin_clinic_84e4295e.jpg`,
   doctors: {
     pathology: {
       clinicName: 'Atharva Pathology Lab',

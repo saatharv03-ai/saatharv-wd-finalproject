@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sora: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-base: #041739;
+  --color-base-cream: #f6f4f2;
+  --color-base-cta: #001639;
+  --color-content-display: #16181d;
+  --color-content-paragraph: #31363f;
+
+  --color-brand-blue-50: #eef7ff;
+  --color-brand-blue-100: #d8edff;
+  --color-brand-blue-200: #badfff;
+  --color-brand-blue-300: #8bceff;
+  --color-brand-blue-400: #55b1ff;
+  --color-brand-blue-500: #2e8fff;
+  --color-brand-blue-600: #0f6af9;
+  --color-brand-blue-700: #1058e5;
+  --color-brand-blue-800: #1446b9;
+  --color-brand-blue-900: #0b1e76;
+  --color-brand-blue-950: #071246;
+
+  --color-brand-purple-50: #faf5fe;
+  --color-brand-purple-100: #f5eafd;
+  --color-brand-purple-300: #deb1f6;
+  --color-brand-purple-400: #c780ea;
+  --color-brand-purple-500: #b353e2;
+  --color-brand-purple-600: #a129db;
+  --color-brand-purple-700: #8c20c0;
+  --color-brand-purple-800: #6c1995;
+  --color-brand-purple-900: #4c1269;
+
+  --color-brand-green-50: #f9ffe6;
+  --color-brand-green-100: #f1fdca;
+  --color-brand-green-300: #c5f54a;
+  --color-brand-green-500: #95d111;
+  --color-brand-green-600: #74a709;
+  --color-brand-green-700: #577f0c;
+  --color-brand-green-800: #466410;
+
+  --color-brand-cyan-50: #e5faff;
+  --color-brand-cyan-100: #ccf5ff;
+  --color-brand-cyan-300: #80e5ff;
+  --color-brand-cyan-400: #4ddbff;
+  --color-brand-cyan-700: #00a3cc;
+}
+
+:root {
+  --height-nav: 72px;
+  --height-nav-banner: 40px;
+  --height-nav-total: calc(var(--height-nav) + var(--height-nav-banner));
+
+  --gradient-signal-1: linear-gradient(199deg, #1058e5 0%, #55b1ff 63.2%, #e2fc9a 107.65%);
+  --gradient-signal-2: linear-gradient(199deg, #b353e2 0%, #1058e5 37.69%, #55b1ff 107.65%);
+  --gradient-brand-1: linear-gradient(207deg, #6de2ff 46.77%, #9aa8ff 89.27%, #b353e2 132.14%);
+  --gradient-brand-2: linear-gradient(195deg, #6de2ff 28.27%, #1b54e2 141.98%, #b353e2 202.09%),
+    linear-gradient(203deg, #2e8fff -8.14%, #6de2ff 64.38%);
+  --gradient-brand-3: linear-gradient(203deg, #00173b -8.14%, #1446b9 64.38%);
+  --gradient-text-hero: linear-gradient(82deg, #1058e5 5%, #8c20c0 100%);
+  --gradient-white-overlay: linear-gradient(0deg, #ffffff73, #ffffff73);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sora);
+}
+
+@layer utilities {
+  .font-sora {
+    font-family: var(--font-sora);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .lg\:px-25 {
+    @media (min-width: 1024px) {
+      padding-inline: 6.25rem;
+    }
+  }
+  .lg\:py-12\.5 {
+    @media (min-width: 1024px) {
+      padding-block: 3.125rem;
+    }
+  }
+}
+
+/* Signature stepped corner notches */
+.clip-notch-top-right {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 2rem) 0,
+    calc(100% - 2rem) 2rem,
+    100% 2rem,
+    100% 100%,
+    0 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .clip-notch-top-right {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 3rem) 0,
+      calc(100% - 3rem) 3rem,
+      100% 3rem,
+      100% 100%,
+      0 100%
+    );
+  }
+}
+
+.clip-notch-top-right-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 2rem) 0,
+    calc(100% - 2rem) 2rem,
+    100% 2rem,
+    100% 100%,
+    0 100%
+  );
+}
+
+.btn-notch-hover {
+  background-color: var(--color-base-cta);
+  border-color: var(--color-base-cta);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    calc(100% - 12px) 12px,
+    100% 12px,
+    100% 100%,
+    0 100%
+  );
+  transition:
+    background-color 0.35s ease-out,
+    border-color 0.35s ease-out,
+    clip-path 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-notch-hover:hover {
+  background-color: var(--color-brand-blue-600);
+  border-color: var(--color-brand-blue-600);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    calc(100% - 12px) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.card-tabs-bg {
+  background:
+    linear-gradient(199deg, #1058e5 0%, #55b1ff 63.2%, #e2fc9a 107.65%),
+    linear-gradient(183deg, #1058e580 0%, #55b1ff80 57.95%, #e2fc9a80 98.7%),
+    #d8edff;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 48s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Expanding testimonial card transitions */
+.testimonial-expand-card {
+  flex: 1 1 0%;
+  transition: flex-grow 0.55s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+}
+
+.testimonial-expand-card.is-active {
+  flex: 4.5 1 0%;
+}
+
+@media (max-width: 639px) {
+  .testimonial-expand-card {
+    flex: none;
+    min-height: 76px;
+  }
+  .testimonial-expand-card.is-active {
+    flex: none;
+    min-height: 290px;
+  }
+}
+
+/* Subtle SVG wave tile for brand sections */
+.bg-wave-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='900' height='240' viewBox='0 0 900 240' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120C150 40 300 40 450 120C600 200 750 200 900 120' stroke='white' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Cpath d='M0 160C150 80 300 80 450 160C600 240 750 240 900 160' stroke='white' stroke-opacity='0.3' stroke-width='1'/%3E%3Cpath d='M0 80C150 0 300 0 450 80C600 160 750 160 900 80' stroke='white' stroke-opacity='0.3' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 900px auto;
+}
+
+/* Scroll reveal helper */
+.reveal-section {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  .reveal-section.reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+  .btn-notch-hover,
+  .testimonial-expand-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Atharva Pathology Lab & Surya Skin and Laser Clinic",
+  "description": "Integrated diagnostic pathology laboratory by Dr. Trupti Saraswat and dermatology, hair, nail, and laser clinic by Dr. Anand Saraswat in Yavatmal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
